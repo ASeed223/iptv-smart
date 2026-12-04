@@ -1,47 +1,47 @@
 # IPTV Smart Playlist - Round 3 Report
 
-- Last update: 2026-12-02 16:59:02 PST (America/Los_Angeles)
+- Last update: 2026-12-03 17:00:57 PST (America/Los_Angeles)
 - Verification scope: **Cloud Verified only - NOT California Verified.** Streams were tested from this cloud environment; playback in California is not guaranteed.
 - Sources: Guovin iptv-api result.m3u (primary) + iptv-org cn/hk/tw (second source) + public aggregator music hunt (see Round 2 section) + Round 3: iptv-org US & documentary, Free-TV, Radio Browser (see Round 3 section)
 
 ## Totals
 - Candidate streams: 1020
-- Working streams: 294
-- Failed streams: 726
-- Unique logical channels after dedup: 415
-- Duplicate entries folded: 605
-- Working streams >=1920x1080 (all, incl. backups): 138
-- Working streams >=3840 wide / 4K (all, incl. backups): 4
+- Working streams: 289
+- Failed streams: 731
+- Unique logical channels after dedup: 416
+- Duplicate entries folded: 604
+- Working streams >=1920x1080 (all, incl. backups): 120
+- Working streams >=3840 wide / 4K (all, incl. backups): 2
 
 ## Output files (validated M3U entry counts)
-- smart.m3u: 295 entries (top 3 working per channel)
-- 1080p.m3u: 138 entries
-- 4k.m3u: 4 entries
-- backup.m3u: 24 entries
+- smart.m3u: 290 entries (top 3 working per channel)
+- 1080p.m3u: 120 entries
+- 4k.m3u: 2 entries
+- backup.m3u: 21 entries
 
 ## Groups in smart.m3u (pure-Chinese group titles)
-- 港澳频道: 18
-- 央视: 52
-- 广东频道: 21
-- 地方卫视: 110
-- 台湾频道: 2
+- 港澳频道: 17
+- 央视: 58
+- 广东频道: 18
+- 地方卫视: 105
+- 台湾频道: 1
 - 体育频道: 2
 - 新闻频道: 0
 - 影视频道: 21
-- 纪录频道: 5
+- 纪录频道: 4
 - 少儿频道: 7
-- 音乐频道: 4
+- 音乐频道: 6
 - 电台: 27
-- 美国频道: 26
+- 美国频道: 24
 - 其他: 0
 - 其他 count in smart.m3u: 0
 
 ## Must-have channels (Stanley priority)
-- 翡翠台: VERIFIED via direct (3840x2160 hevc 50.0fps), 4 working source(s)
+- 翡翠台: VERIFIED via direct (1920x1080 h264 25.0fps), 3 working source(s)
 - 明珠台: VERIFIED via direct (1920x1080 h264 25.0fps), 1 working source(s)
-- 无线新闻: VERIFIED via direct (1920x1080 h264 25.0fps), 3 working source(s)
+- 无线新闻: VERIFIED via segment_fallback (1920x1080 h264 25.0fps), 2 working source(s)
 - TVB星河: VERIFIED via direct (1920x1080 h264 50.0fps), 1 working source(s)
-- 凤凰中文: VERIFIED via segment_fallback (1920x1080 h264 50.0fps), 6 working source(s)
+- 凤凰中文: VERIFIED via direct (1920x1080 h264 50.0fps), 4 working source(s)
 - 凤凰卫视: 本源中与上一频道为同一信号 (tvg-id 相同), 已由其可用源覆盖, 无独立源
 - 凤凰资讯: VERIFIED via direct (1920x1080 h264 50.0fps), 2 working source(s)
 - 凤凰香港: VERIFIED via direct (1920x1080 h264 25.0fps), 2 working source(s)
@@ -49,13 +49,13 @@
 
 ## Round 2 upgrades
 ### Music channels （音乐频道）
-- Category rule changed: 风云音乐 and CCTV-15 now classify into 音乐频道 (previously swallowed by 央视）. 音乐频道 entries in smart.m3u: 4
-- CCTV-15 verdict: 4/10 sources working after full-ladder retest (best 1280x720 h264 via direct)
+- Category rule changed: 风云音乐 and CCTV-15 now classify into 音乐频道 (previously swallowed by 央视）. 音乐频道 entries in smart.m3u: 6
+- CCTV-15 verdict: 4/10 sources working after full-ladder retest (best 1920x1080 h264 via direct)
 - Music hunt source fanmingming: 82 entries scanned, 1 music candidates, 0 new candidate streams added to the pool
-- Music hunt source vbskycn: 333 entries scanned, 2 music candidates, 1 new candidate streams added to the pool
+- Music hunt source vbskycn: 333 entries scanned, 3 music candidates, 2 new candidate streams added to the pool
 - Music hunt source zbefine: 1286 entries scanned, 1 music candidates, 1 new candidate streams added to the pool
 - Music hunt source yang-goodiptv: PENDING - fetch failed (HTTPError: HTTP Error 404: Not Found); its candidates were NOT included.
-- Hunt-verified music channel: 之江纪录 (1920x1080 h264, 1 working source(s))
+- Hunt-verified music channel: 音乐欣赏 (1280x720 h264, 1 working source(s))
 
 ### Second source: iptv-org
 - iptv-org (cn/hk/tw) fetched: 209 streams; 38 skipped as exact-URL duplicates of the Guovin pool; 95 skipped unmapped/ambiguous; 79 candidate streams tested with the full ladder
@@ -63,8 +63,8 @@
 - Channels gaining the most iptv-org backups: 文化精品 +1, 高尔夫网球 +1, 康巴卫视 +1, 安多卫视 +1, TVBS亚洲 +1
 - NEW channels added (verified working, not present in the Guovin pool):
   - Bloomberg TV [美国频道] best 1920x1080 (source: free-tv+iptv-org-us)
-  - CCTV-4K [央视] best 1280x720 (source: iptv-org)
-  - CCTV世界地理 [纪录频道] best 1920x1080 (source: iptv-org)
+  - CCTV-8K [央视] best 1920x1080 (source: iptv-org)
+  - CCTV世界地理 [纪录频道] best 1280x720 (source: iptv-org)
   - KQED公共电台 [电台] best 0x0 (source: radio-browser)
   - Real America's Voice [美国频道] best 1280x720 (source: free-tv+iptv-org-us)
   - 上海动感101 [电台] best 0x0 (source: radio-browser)
@@ -83,6 +83,7 @@
   - 美国中文电台（旧金山） [电台] best 0x0 (source: radio-browser)
   - 美国中文电台（西雅图） [电台] best 0x0 (source: radio-browser)
   - 音乐之声 [电台] best 0x0 (source: radio-browser)
+  - 音乐欣赏 [音乐频道] best 1280x720 (source: hunt:vbskycn)
   - 香港电台第一台 [电台] best 0x0 (source: official+radio-browser)
   - 香港电台第二台 [电台] best 0x0 (source: official+radio-browser)
 
@@ -127,8 +128,6 @@
 - Shopping channels excluded per Stanley's preference (2026-10-20, "购物的不要 只要主流的" - mainstream channels only; config us_unverified_exclude): HSN, HSN2, QVC, QVC2, QVC3.
   - ABC News Live: 2 unverified URL(s) included （未验）
   - NBC News NOW: 2 unverified URL(s) included （未验）
-  - CBS News: 1 unverified URL(s) included （未验）
-  - CBS Sports HQ: 1 unverified URL(s) included （未验）
   - Fox Weather: 2 unverified URL(s) included （未验）
   - FOX Live Now: 1 unverified URL(s) included （未验）
   - Scripps News: 1 unverified URL(s) included （未验）
@@ -143,24 +142,23 @@
   - beIN Sports Xtra: 1 unverified URL(s) included （未验）
   - Stadium: 1 unverified URL(s) included （未验）
   - Pac-12 Insider: 1 unverified URL(s) included （未验）
-- Total unverified US entries added to smart.m3u: 24
-- Pending deep test (new hosts, zero-disturbance): 1 stream(s) listed with ·待深测 tag across 1 host(s): pulltv2.wanfudaluye.com
-  (Hosts accumulate in output/pending_domains.txt for batch approval; deep test runs once approved via config pending_approved_hosts.)
-- US hard-dead candidates excluded this round: 3 URL(s); 11 additional wall-passing URL(s) left out by the 2-per-channel cap
+- Total unverified US entries added to smart.m3u: 22
+- Pending deep test: none this round (no new-host streams).
+- US hard-dead candidates excluded this round: 5 URL(s); 11 additional wall-passing URL(s) left out by the 2-per-channel cap
 
 ### Documentary channels （纪录频道 - new group)
-- Category rule: CCTV-9 and CCTV世界地理 moved out of 央视； all 纪实/纪录/地理 channels classify here. iptv-org documentary category fetched 244 entries -> 3 China-related candidates; aggregator doc hunt -> 8 candidates
-  - CCTV-9: 3/5 working (best 1280x720 h264 via direct)
+- Category rule: CCTV-9 and CCTV世界地理 moved out of 央视； all 纪实/纪录/地理 channels classify here. iptv-org documentary category fetched 244 entries -> 3 China-related candidates; aggregator doc hunt -> 7 candidates
+  - CCTV-9: 4/5 working (best 1920x1080 h264 via direct)
   - CCTV-9纪录: 0/1 working - failed the full ladder (http://[2409:8087:8:21::18]:6610 End of file)
-  - CCTV世界地理: 1/1 working (best 1920x1080 h264 via direct)
+  - CCTV世界地理: 1/1 working (best 1280x720 h264 via direct)
   - CGTN纪录: 0/2 working - failed the full ladder (http://39.135.138.58:18890 Connection timed out; timeout >8s)
   - CGTN纪录片: 0/1 working - failed the full ladder (https://amg00405-rakutentv-cgtndocumentary-rakuten-0ql8j.ama)
-  - China Travel: 0/1 working - failed the full ladder (timeout >8s)
+  - China Travel: 0/1 working - failed the full ladder (https://fastlive.cctvplus.com Connection timed out)
   - Discovering China: 0/1 working - failed the full ladder (timeout >8s)
   - NewTV精品纪录: 0/1 working - failed the full ladder (http://39.135.138.58:18890 Connection timed out)
   - 上海纪实: 0/1 working - failed the full ladder (skipped_this_round (host_down))
   - 上海纪实人文: 0/2 working - failed the full ladder (http://39.135.138.58:18890 Connection timed out)
-  - 之江纪录: 1/3 working (best 1920x1080 h264 via direct)
+  - 之江纪录: 0/2 working - failed the full ladder (https://ali-m-l.cztv.com Connection timed out)
   - 纪实人文: 0/1 working - failed the full ladder (http://ottrrs.hl.chinamobile.com Connection timed out)
   - 金鹰纪实: 0/2 working - failed the full ladder (http://iptv.huuc.edu.cn Connection timed out; http://rrs01.hw.gmcc.net:8088 Connection timed out)
 
@@ -195,35 +193,34 @@
 
 ## Round 1.5 correction
 - Round 1 falsely killed a class of streams: HLS segments disguised as .jpg/.php (rejected by ffprobe's default extension check) and CDNs that cut ffprobe's TLS connection. Retest used `-extension_picky 0` + a browser User-Agent, plus a segment-file fallback (curl-fetch playlist, download first segment, ffprobe locally).
-- Streams rescued by the correction retest: 58 (of which 8 verified via segment_fallback)
-- 翡翠台 4K finding: verified 3840x2160 hevc 50.0fps via direct - genuine 4K, included in 4k.m3u.
+- Streams rescued by the correction retest: 53 (of which 9 verified via segment_fallback)
+- 翡翠台: working streams confirmed (best 1920x1080), but no 4K stream verified this round.
 
 ## Subtitle tiebreak （字幕优先）
 - Rule (Stanley, 2026-10-20): "有字幕的优先做 primary, 如果画质一样的话" - within a channel, sources sort by (resolution tier, has_subtitles, total score): at equal picture quality the subtitled stream becomes the primary. Config: subtitle_tiebreak=on.
 - Detection: has_subtitles per stream from the final master playlist (EXT-X-MEDIA TYPE=SUBTITLES / CLOSED-CAPTIONS, or CLOSED-CAPTIONS attribute != NONE on EXT-X-STREAM-INF; redirects followed) and from ffprobe subtitle streams; stored in the probe cache. Burned-in subtitles cannot be detected this way. Tri-state: yes / no / unknown (media-playlist URLs and failed manifest fetches stay unknown).
-- Working streams classified: 19 with subtitles, 16 without, 259 unknown (of 294 working).
+- Working streams classified: 17 with subtitles, 16 without, 256 unknown (of 289 working).
 - Channels whose PRIMARY changed because of the subtitle tiebreak (same tier, new primary has subtitles, old did not): 0
-- Channels whose primary changed due to the resolution-tier-first key (not the subtitle tiebreak): 5 (CCTV-9, CCTV-14, CCTV-15, 深圳卫视, 广东体育)
-- Channels whose top-3 membership changed under the new key: 5 (CCTV-14, CCTV-15, 湖南卫视, 广东珠江, 广东体育)
+- Channels whose top-3 membership changed under the new key: 1 (广东体育)
 
 ## Priority channels (working / tested streams)
-- CCTV: 62/165 streams working
-- Guangdong: 24/44 streams working
+- CCTV: 69/165 streams working
+- Guangdong: 21/44 streams working
 - Shandong: 4/17 streams working
 - Hunan: 4/10 streams working
-- Hong Kong & Macau / Taiwan: 27/105 streams working
+- Hong Kong & Macau / Taiwan: 23/105 streams working
 
 ## Slowest working streams (startup latency)
 - 福建海峡卫视 (http://r.jdshipin.com/WtYt3) - 51.141s, 1920x1080
+- 鹿鼎记 (https://live.ottiptv.cc/yy/28265277) - 45.750s, 1920x1080
+- 无线新闻 (http://php.jdshipin.com/TVOD/iptv.php#id-2a757a50fd) - 44.610s, 1920x1080
 - 香港电台第二台 (https://rthkaudio2-lh.akamaihd.net/i/radio2_1@355865/index_56_a-p.m3u8) - 41.248s, 0x0
 - 音乐之声 (https://satellitepull.cnr.cn/live/wxyyzs/playlist.m3u8#id-7d117266b1) - 40.737s, 0x0
 - 经济之声 (https://satellitepull.cnr.cn/live/wxjjzs/playlist.m3u8#id-0c58e890ca) - 40.435s, 0x0
-- 凤凰中文 (http://php.jdshipin.com/TVOD/iptv.php#id-72009456eb) - 38.907s, 1920x1080
-- 凤凰卫视 (http://php.jdshipin.com/TVOD/iptv.php#id-72009456eb) - 38.907s, 1920x1080
 - 音乐之声 (https://ngcdn001.cnr.cn/live/yyzs/index.m3u8) - 36.591s, 0x0
 - 中国之声 (https://piccpndali.v.myalicdn.com/audio/cctv2_2.m3u8#id-528e8d721b) - 36.518s, 0x0
-- 广东体育 (http://r.jdshipin.com/LiYdg) - 34.137s, 1920x1080
-- 广东体育 (http://r.jdshipin.com/LiYdg) - 34.137s, 1920x1080
+- 香港电台第二台 (https://rthkradio2-live.akamaized.net/hls/live/2040078/radio2/master.m3u8) - 33.659s, 0x0
+- 东南卫视 (http://63.141.230.178:82/gslb/zbdq5.m3u8#id-ae17d1392a) - 32.766s, 1920x1080
 
 ## Hosts with most failures
 - zby.130519.xyz: 60 failed
@@ -231,16 +228,16 @@
 - iptv.huuc.edu.cn: 33 failed
 - live.264788.xyz: 30 failed
 - ls.qingting.fm: 23 failed
-- jwcdnqx.hebyun.com.cn: 19 failed
-- epg.pw: 18 failed
+- jwcdnqx.hebyun.com.cn: 20 failed
 - php.jdshipin.com: 17 failed
+- epg.pw: 16 failed
 - gslbmgsplive.miguvideo.com: 14 failed
 - hls-gateway.vpstv.net: 13 failed
 
 ## Method
 - ffprobe probe (-extension_picky 0 + browser User-Agent), 8s timeout, concurrency 10, 1 retry; TLS/IO/Invalid-data failures fall back to segment-file probing (verification_method column in diagnostics.csv).
 - Engine v2: canary pre-flight, Stage-A triage for ordering only (never eliminates), host circuit-breaker + channel early-stop mark streams skipped/not_tested (previous verified state kept, never counted as failures; priority/must-have channels exempt), death verdict requires the full rescue ladder, IPv6-only failures are environment_unverifiable. Host profiles persist in hosts.json.
-- Streams not tested this round (breaker/early-stop): 98
+- Streams not tested this round (breaker/early-stop): 101
 - Priority channels additionally decoded with ffmpeg for ~15s for stability.
 - Extra sources (iptv-org + music hunt) are fetched every run, URL-deduped against the Guovin pool, name-mapped to logical channels (explicit alias table; local-channel translations only accepted when the exact Chinese channel already exists in the pool), and probed with the same full ladder; diagnostics carry a source_origin column (guovin / iptv-org / hunt:<name>).
 - Round 3 sources follow the same discipline: US channels are a curated allowlist matched against iptv-org US + Free-TV (no wholesale import of local affiliates); documentary takes only China-related entries from iptv-org's documentary category plus a 纪实/纪录 aggregator hunt; radio candidates come from a curated station list refreshed via the Radio Browser API plus official URLs, are probed with the audio ladder (audio stream required, video not required; pointer .m3u/.pls playlists resolved first), and get an 8s audio-decode stability check. source_origin values: iptv-org-us / free-tv / radio-browser / official / iptv-org / hunt:<name>.
