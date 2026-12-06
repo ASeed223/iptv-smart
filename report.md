@@ -1,20 +1,20 @@
 # IPTV Smart Playlist - Round 3 Report
 
-- Last update: 2026-12-05 16:43:02 PST (America/Los_Angeles)
+- Last update: 2026-12-05 20:24:52 PST (America/Los_Angeles)
 - Verification scope: **Cloud Verified only - NOT California Verified.** Streams were tested from this cloud environment; playback in California is not guaranteed.
 - Sources: Guovin iptv-api result.m3u (primary) + iptv-org cn/hk/tw (second source) + public aggregator music hunt (see Round 2 section) + Round 3: iptv-org US & documentary, Free-TV, Radio Browser (see Round 3 section)
 
 ## Totals
-- Candidate streams: 1020
+- Candidate streams: 1019
 - Working streams: 295
-- Failed streams: 725
-- Unique logical channels after dedup: 416
+- Failed streams: 724
+- Unique logical channels after dedup: 415
 - Duplicate entries folded: 604
 - Working streams >=1920x1080 (all, incl. backups): 115
 - Working streams >=3840 wide / 4K (all, incl. backups): 3
 
 ## Output files (validated M3U entry counts)
-- smart.m3u: 289 entries (top 3 working per channel)
+- smart.m3u: 291 entries (top 3 working per channel)
 - 1080p.m3u: 115 entries
 - 4k.m3u: 3 entries
 - backup.m3u: 28 entries
@@ -23,16 +23,16 @@
 - 港澳频道: 16
 - 央视: 52
 - 广东频道: 20
-- 地方卫视: 105
+- 地方卫视: 106
 - 台湾频道: 4
 - 体育频道: 2
 - 新闻频道: 0
 - 影视频道: 21
 - 纪录频道: 4
 - 少儿频道: 7
-- 音乐频道: 6
+- 音乐频道: 5
 - 电台: 27
-- 美国频道: 25
+- 美国频道: 27
 - 其他: 0
 - 其他 count in smart.m3u: 0
 
@@ -45,17 +45,17 @@
 - 凤凰卫视: 本源中与上一频道为同一信号 (tvg-id 相同), 已由其可用源覆盖, 无独立源
 - 凤凰资讯: VERIFIED via direct (1920x1080 h264 50.0fps), 1 working source(s)
 - 凤凰香港: VERIFIED via direct (1920x1080 h264 25.0fps), 2 working source(s)
-- ViuTV: VERIFIED via direct (1920x1080 h264 10000000.0fps), 1 working source(s)
+- ViuTV: VERIFIED via segment_fallback (1920x1080 h264 50.0fps), 1 working source(s)
 
 ## Round 2 upgrades
 ### Music channels （音乐频道）
-- Category rule changed: 风云音乐 and CCTV-15 now classify into 音乐频道 (previously swallowed by 央视）. 音乐频道 entries in smart.m3u: 6
+- Category rule changed: 风云音乐 and CCTV-15 now classify into 音乐频道 (previously swallowed by 央视）. 音乐频道 entries in smart.m3u: 5
 - CCTV-15 verdict: 4/10 sources working after full-ladder retest (best 1920x1080 h264 via direct)
 - Music hunt source fanmingming: 82 entries scanned, 1 music candidates, 0 new candidate streams added to the pool
-- Music hunt source vbskycn: 337 entries scanned, 3 music candidates, 2 new candidate streams added to the pool
+- Music hunt source vbskycn: 326 entries scanned, 2 music candidates, 1 new candidate streams added to the pool
 - Music hunt source zbefine: 1286 entries scanned, 1 music candidates, 1 new candidate streams added to the pool
 - Music hunt source yang-goodiptv: PENDING - fetch failed (HTTPError: HTTP Error 404: Not Found); its candidates were NOT included.
-- Hunt-verified music channel: 音乐欣赏 (1280x720 h264, 1 working source(s))
+- Hunt-verified music channels: none of the hunted candidates verified working this round.
 
 ### Second source: iptv-org
 - iptv-org (cn/hk/tw) fetched: 210 streams; 38 skipped as exact-URL duplicates of the Guovin pool; 96 skipped unmapped/ambiguous; 79 candidate streams tested with the full ladder
@@ -87,7 +87,6 @@
   - 美国中文电台（西雅图） [电台] best 0x0 (source: radio-browser)
   - 美国之音 [美国频道] best 1920x1080 (source: iptv-org)
   - 音乐之声 [电台] best 0x0 (source: radio-browser)
-  - 音乐欣赏 [音乐频道] best 1280x720 (source: hunt:vbskycn)
   - 香港电台第一台 [电台] best 0x0 (source: official+radio-browser)
   - 香港电台第二台 [电台] best 0x0 (source: official+radio-browser)
 
@@ -132,6 +131,8 @@
 - Shopping channels excluded per Stanley's preference (2026-10-20, "购物的不要 只要主流的" - mainstream channels only; config us_unverified_exclude): HSN, HSN2, QVC, QVC2, QVC3.
   - ABC News Live: 2 unverified URL(s) included （未验）
   - NBC News NOW: 2 unverified URL(s) included （未验）
+  - CBS News: 1 unverified URL(s) included （未验）
+  - CBS Sports HQ: 1 unverified URL(s) included （未验）
   - Fox Weather: 2 unverified URL(s) included （未验）
   - FOX Live Now: 1 unverified URL(s) included （未验）
   - Scripps News: 1 unverified URL(s) included （未验）
@@ -146,9 +147,9 @@
   - beIN Sports Xtra: 1 unverified URL(s) included （未验）
   - Stadium: 1 unverified URL(s) included （未验）
   - Pac-12 Insider: 1 unverified URL(s) included （未验）
-- Total unverified US entries added to smart.m3u: 22
+- Total unverified US entries added to smart.m3u: 24
 - Pending deep test: none this round (no new-host streams).
-- US hard-dead candidates excluded this round: 6 URL(s); 11 additional wall-passing URL(s) left out by the 2-per-channel cap
+- US hard-dead candidates excluded this round: 3 URL(s); 12 additional wall-passing URL(s) left out by the 2-per-channel cap
 
 ### Documentary channels （纪录频道 - new group)
 - Category rule: CCTV-9 and CCTV世界地理 moved out of 央视； all 纪实/纪录/地理 channels classify here. iptv-org documentary category fetched 244 entries -> 3 China-related candidates; aggregator doc hunt -> 7 candidates
@@ -197,7 +198,7 @@
 
 ## Round 1.5 correction
 - Round 1 falsely killed a class of streams: HLS segments disguised as .jpg/.php (rejected by ffprobe's default extension check) and CDNs that cut ffprobe's TLS connection. Retest used `-extension_picky 0` + a browser User-Agent, plus a segment-file fallback (curl-fetch playlist, download first segment, ffprobe locally).
-- Streams rescued by the correction retest: 51 (of which 7 verified via segment_fallback)
+- Streams rescued by the correction retest: 51 (of which 9 verified via segment_fallback)
 - 翡翠台 4K finding: verified 3840x2160 hevc 50.0fps via direct - genuine 4K, included in 4k.m3u.
 
 ## Subtitle tiebreak （字幕优先）
@@ -234,9 +235,9 @@
 - iptv.huuc.edu.cn: 33 failed
 - live.264788.xyz: 30 failed
 - ls.qingting.fm: 23 failed
-- jwcdnqx.hebyun.com.cn: 19 failed
 - epg.pw: 18 failed
-- php.jdshipin.com: 17 failed
+- php.jdshipin.com: 18 failed
+- jwcdnqx.hebyun.com.cn: 18 failed
 - gslbmgsplive.miguvideo.com: 14 failed
 - hls-gateway.vpstv.net: 13 failed
 
