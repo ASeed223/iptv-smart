@@ -1,26 +1,26 @@
 # IPTV Smart Playlist - Round 3 Report
 
-- Last update: 2026-12-08 16:43:18 PST (America/Los_Angeles)
+- Last update: 2026-12-08 20:22:24 PST (America/Los_Angeles)
 - Verification scope: **Cloud Verified only - NOT California Verified.** Streams were tested from this cloud environment; playback in California is not guaranteed.
 - Sources: Guovin iptv-api result.m3u (primary) + iptv-org cn/hk/tw (second source) + public aggregator music hunt (see Round 2 section) + Round 3: iptv-org US & documentary, Free-TV, Radio Browser (see Round 3 section)
 
 ## Totals
-- Candidate streams: 1022
-- Working streams: 316
+- Candidate streams: 1021
+- Working streams: 315
 - Failed streams: 706
-- Unique logical channels after dedup: 416
+- Unique logical channels after dedup: 415
 - Duplicate entries folded: 606
-- Working streams >=1920x1080 (all, incl. backups): 118
+- Working streams >=1920x1080 (all, incl. backups): 120
 - Working streams >=3840 wide / 4K (all, incl. backups): 4
 
 ## Output files (validated M3U entry counts)
-- smart.m3u: 310 entries (top 3 working per channel)
-- 1080p.m3u: 118 entries
+- smart.m3u: 307 entries (top 3 working per channel)
+- 1080p.m3u: 120 entries
 - 4k.m3u: 4 entries
-- backup.m3u: 28 entries
+- backup.m3u: 29 entries
 
 ## Groups in smart.m3u (pure-Chinese group titles)
-- 港澳频道: 18
+- 港澳频道: 17
 - 央视: 55
 - 广东频道: 21
 - 地方卫视: 114
@@ -30,9 +30,9 @@
 - 影视频道: 20
 - 纪录频道: 5
 - 少儿频道: 7
-- 音乐频道: 6
+- 音乐频道: 5
 - 电台: 33
-- 美国频道: 25
+- 美国频道: 24
 - 其他: 0
 - 其他 count in smart.m3u: 0
 
@@ -45,18 +45,17 @@
 - 凤凰卫视: 本源中与上一频道为同一信号 (tvg-id 相同), 已由其可用源覆盖, 无独立源
 - 凤凰资讯: VERIFIED via direct (1920x1080 h264 50.0fps), 2 working source(s)
 - 凤凰香港: VERIFIED via direct (1920x1080 h264 25.0fps), 2 working source(s)
-- ViuTV: VERIFIED via direct (1920x1080 h264 50.0fps), 2 working source(s)
+- ViuTV: VERIFIED via segment_fallback (1920x1080 h264 50.0fps), 1 working source(s)
 
 ## Round 2 upgrades
 ### Music channels （音乐频道）
-- Category rule changed: 风云音乐 and CCTV-15 now classify into 音乐频道 (previously swallowed by 央视）. 音乐频道 entries in smart.m3u: 6
-- CCTV-15 verdict: 3/10 sources working after full-ladder retest (best 1280x720 h264 via direct)
+- Category rule changed: 风云音乐 and CCTV-15 now classify into 音乐频道 (previously swallowed by 央视）. 音乐频道 entries in smart.m3u: 5
+- CCTV-15 verdict: 4/10 sources working after full-ladder retest (best 1920x1080 h264 via direct)
 - Music hunt source fanmingming: 82 entries scanned, 1 music candidates, 0 new candidate streams added to the pool
-- Music hunt source vbskycn: 334 entries scanned, 3 music candidates, 2 new candidate streams added to the pool
+- Music hunt source vbskycn: 330 entries scanned, 2 music candidates, 1 new candidate streams added to the pool
 - Music hunt source zbefine: 1286 entries scanned, 1 music candidates, 1 new candidate streams added to the pool
 - Music hunt source yang-goodiptv: PENDING - fetch failed (HTTPError: HTTP Error 404: Not Found); its candidates were NOT included.
 - Hunt-verified music channel: 之江纪录 (1920x1080 h264, 1 working source(s))
-- Hunt-verified music channel: 音乐欣赏 (1280x720 h264, 1 working source(s))
 
 ### Second source: iptv-org
 - iptv-org (cn/hk/tw) fetched: 215 streams; 38 skipped as exact-URL duplicates of the Guovin pool; 100 skipped unmapped/ambiguous; 80 candidate streams tested with the full ladder
@@ -90,7 +89,6 @@
   - 美国中文电台（旧金山） [电台] best 0x0 (source: radio-browser)
   - 美国中文电台（西雅图） [电台] best 0x0 (source: radio-browser)
   - 音乐之声 [电台] best 0x0 (source: radio-browser)
-  - 音乐欣赏 [音乐频道] best 1280x720 (source: hunt:vbskycn)
   - 香港电台普通话台 [电台] best 0x0 (source: official+radio-browser)
   - 香港电台第一台 [电台] best 0x0 (source: official+radio-browser)
   - 香港电台第二台 [电台] best 0x0 (source: official+radio-browser)
@@ -136,7 +134,6 @@
 - Shopping channels excluded per Stanley's preference (2026-10-20, "购物的不要 只要主流的" - mainstream channels only; config us_unverified_exclude): HSN, HSN2, QVC, QVC2, QVC3.
   - ABC News Live: 2 unverified URL(s) included （未验）
   - NBC News NOW: 2 unverified URL(s) included （未验）
-  - CBS News: 1 unverified URL(s) included （未验）
   - CBS Sports HQ: 1 unverified URL(s) included （未验）
   - Fox Weather: 2 unverified URL(s) included （未验）
   - FOX Live Now: 1 unverified URL(s) included （未验）
@@ -151,9 +148,9 @@
   - beIN Sports Xtra: 1 unverified URL(s) included （未验）
   - Stadium: 1 unverified URL(s) included （未验）
   - Pac-12 Insider: 1 unverified URL(s) included （未验）
-- Total unverified US entries added to smart.m3u: 22
+- Total unverified US entries added to smart.m3u: 21
 - Pending deep test: none this round (no new-host streams).
-- US hard-dead candidates excluded this round: 3 URL(s); 11 additional wall-passing URL(s) left out by the 2-per-channel cap
+- US hard-dead candidates excluded this round: 4 URL(s); 11 additional wall-passing URL(s) left out by the 2-per-channel cap
 
 ### Documentary channels （纪录频道 - new group)
 - Category rule: CCTV-9 and CCTV世界地理 moved out of 央视； all 纪实/纪录/地理 channels classify here. iptv-org documentary category fetched 242 entries -> 3 China-related candidates; aggregator doc hunt -> 7 candidates
@@ -202,24 +199,24 @@
 
 ## Round 1.5 correction
 - Round 1 falsely killed a class of streams: HLS segments disguised as .jpg/.php (rejected by ffprobe's default extension check) and CDNs that cut ffprobe's TLS connection. Retest used `-extension_picky 0` + a browser User-Agent, plus a segment-file fallback (curl-fetch playlist, download first segment, ffprobe locally).
-- Streams rescued by the correction retest: 57 (of which 5 verified via segment_fallback)
+- Streams rescued by the correction retest: 55 (of which 7 verified via segment_fallback)
 - 翡翠台 4K finding: verified 3840x2160 hevc 50.0fps via direct - genuine 4K, included in 4k.m3u.
 
 ## Subtitle tiebreak （字幕优先）
 - Rule (Stanley, 2026-10-20): "有字幕的优先做 primary, 如果画质一样的话" - within a channel, sources sort by (resolution tier, has_subtitles, total score): at equal picture quality the subtitled stream becomes the primary. Config: subtitle_tiebreak=on.
 - Detection: has_subtitles per stream from the final master playlist (EXT-X-MEDIA TYPE=SUBTITLES / CLOSED-CAPTIONS, or CLOSED-CAPTIONS attribute != NONE on EXT-X-STREAM-INF; redirects followed) and from ffprobe subtitle streams; stored in the probe cache. Burned-in subtitles cannot be detected this way. Tri-state: yes / no / unknown (media-playlist URLs and failed manifest fetches stay unknown).
-- Working streams classified: 20 with subtitles, 23 without, 273 unknown (of 316 working).
+- Working streams classified: 20 with subtitles, 22 without, 273 unknown (of 315 working).
 - Channels whose PRIMARY changed because of the subtitle tiebreak (same tier, new primary has subtitles, old did not): 1
   - 西游记: http://173.208.234.146/live/vlxyj.m3u8 -> http://live.ottiptv.cc/huya/20985836 (both FHD tier; new primary has subtitles)
 - Channels whose primary changed due to the resolution-tier-first key (not the subtitle tiebreak): 2 (广东体育, 翡翠台)
 - Channels whose top-3 membership changed under the new key: 2 (广东珠江, 广东体育)
 
 ## Priority channels (working / tested streams)
-- CCTV: 65/165 streams working
+- CCTV: 66/165 streams working
 - Guangdong: 27/45 streams working
 - Shandong: 4/17 streams working
 - Hunan: 4/10 streams working
-- Hong Kong & Macau / Taiwan: 33/105 streams working
+- Hong Kong & Macau / Taiwan: 32/105 streams working
 
 ## Slowest working streams (startup latency)
 - 香港电台第二台 (https://rthkaudio2-lh.akamaihd.net/i/radio2_1@355865/index_56_a-p.m3u8) - 69.255s, 0x0
@@ -238,12 +235,12 @@
 - [2409:8087:8:21::18]:6610: 35 failed
 - iptv.huuc.edu.cn: 33 failed
 - live.264788.xyz: 30 failed
-- ls.qingting.fm: 20 failed
+- ls.qingting.fm: 21 failed
 - epg.pw: 18 failed
-- php.jdshipin.com: 16 failed
+- php.jdshipin.com: 17 failed
 - gslbmgsplive.miguvideo.com: 14 failed
-- jwcdnqx.hebyun.com.cn: 14 failed
 - hls-gateway.vpstv.net: 13 failed
+- jwcdnqx.hebyun.com.cn: 13 failed
 
 ## Method
 - ffprobe probe (-extension_picky 0 + browser User-Agent), 8s timeout, concurrency 10, 1 retry; TLS/IO/Invalid-data failures fall back to segment-file probing (verification_method column in diagnostics.csv).
