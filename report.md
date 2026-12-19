@@ -1,21 +1,21 @@
 # IPTV Smart Playlist - Round 3 Report
 
-- Last update: 2026-12-18 16:32:52 PST (America/Los_Angeles)
+- Last update: 2026-12-18 20:24:11 PST (America/Los_Angeles)
 - Verification scope: **Cloud Verified only - NOT California Verified.** Streams were tested from this cloud environment; playback in California is not guaranteed.
 - Sources: Guovin iptv-api result.m3u (primary) + iptv-org cn/hk/tw (second source) + public aggregator music hunt (see Round 2 section) + Round 3: iptv-org US & documentary, Free-TV, Radio Browser (see Round 3 section)
 
 ## Totals
-- Candidate streams: 1024
+- Candidate streams: 1025
 - Working streams: 321
-- Failed streams: 703
-- Unique logical channels after dedup: 415
+- Failed streams: 704
+- Unique logical channels after dedup: 416
 - Duplicate entries folded: 609
-- Working streams >=1920x1080 (all, incl. backups): 165
+- Working streams >=1920x1080 (all, incl. backups): 166
 - Working streams >=3840 wide / 4K (all, incl. backups): 4
 
 ## Output files (validated M3U entry counts)
-- smart.m3u: 313 entries (top 3 working per channel)
-- 1080p.m3u: 165 entries
+- smart.m3u: 311 entries (top 3 working per channel)
+- 1080p.m3u: 166 entries
 - 4k.m3u: 4 entries
 - backup.m3u: 31 entries
 
@@ -32,7 +32,7 @@
 - 少儿频道: 6
 - 音乐频道: 6
 - 电台: 25
-- 美国频道: 25
+- 美国频道: 23
 - 其他: 0
 - 其他 count in smart.m3u: 0
 
@@ -45,14 +45,14 @@
 - 凤凰卫视: 本源中与上一频道为同一信号 (tvg-id 相同), 已由其可用源覆盖, 无独立源
 - 凤凰资讯: VERIFIED via direct (1920x1080 h264 50.0fps), 1 working source(s)
 - 凤凰香港: VERIFIED via direct (1920x1080 h264 25.0fps), 3 working source(s)
-- ViuTV: VERIFIED via direct (1920x1080 h264 50.0fps), 1 working source(s)
+- ViuTV: VERIFIED via segment_fallback (1920x1080 h264 50.0fps), 1 working source(s)
 
 ## Round 2 upgrades
 ### Music channels （音乐频道）
 - Category rule changed: 风云音乐 and CCTV-15 now classify into 音乐频道 (previously swallowed by 央视）. 音乐频道 entries in smart.m3u: 6
 - CCTV-15 verdict: 4/10 sources working after full-ladder retest (best 1920x1080 h264 via direct)
 - Music hunt source fanmingming: 82 entries scanned, 1 music candidates, 0 new candidate streams added to the pool
-- Music hunt source vbskycn: 329 entries scanned, 2 music candidates, 1 new candidate streams added to the pool
+- Music hunt source vbskycn: 327 entries scanned, 3 music candidates, 2 new candidate streams added to the pool
 - Music hunt source zbefine: 1286 entries scanned, 1 music candidates, 1 new candidate streams added to the pool
 - Music hunt source yang-goodiptv: PENDING - fetch failed (HTTPError: HTTP Error 404: Not Found); its candidates were NOT included.
 - Hunt-verified music channel: AMC音乐 (1920x1080 h264, 1 working source(s))
@@ -130,8 +130,6 @@
 - Shopping channels excluded per Stanley's preference (2026-10-20, "购物的不要 只要主流的" - mainstream channels only; config us_unverified_exclude): HSN, HSN2, QVC, QVC2, QVC3.
   - ABC News Live: 2 unverified URL(s) included （未验）
   - NBC News NOW: 2 unverified URL(s) included （未验）
-  - CBS News: 1 unverified URL(s) included （未验）
-  - CBS Sports HQ: 1 unverified URL(s) included （未验）
   - Fox Weather: 2 unverified URL(s) included （未验）
   - FOX Live Now: 1 unverified URL(s) included （未验）
   - Scripps News: 1 unverified URL(s) included （未验）
@@ -145,10 +143,10 @@
   - beIN Sports Xtra: 1 unverified URL(s) included （未验）
   - Stadium: 1 unverified URL(s) included （未验）
   - Pac-12 Insider: 1 unverified URL(s) included （未验）
-- Total unverified US entries added to smart.m3u: 22
+- Total unverified US entries added to smart.m3u: 20
 - Pending deep test (new hosts, zero-disturbance): 1 stream(s) listed with ·待深测 tag across 1 host(s): 221.120.140.115:8000
   (Hosts accumulate in output/pending_domains.txt for batch approval; deep test runs once approved via config pending_approved_hosts.)
-- US hard-dead candidates excluded this round: 3 URL(s); 11 additional wall-passing URL(s) left out by the 2-per-channel cap
+- US hard-dead candidates excluded this round: 5 URL(s); 11 additional wall-passing URL(s) left out by the 2-per-channel cap
 
 ### Documentary channels （纪录频道 - new group)
 - Category rule: CCTV-9 and CCTV世界地理 moved out of 央视； all 纪实/纪录/地理 channels classify here. iptv-org documentary category fetched 239 entries -> 3 China-related candidates; aggregator doc hunt -> 7 candidates
@@ -197,13 +195,13 @@
 
 ## Round 1.5 correction
 - Round 1 falsely killed a class of streams: HLS segments disguised as .jpg/.php (rejected by ffprobe's default extension check) and CDNs that cut ffprobe's TLS connection. Retest used `-extension_picky 0` + a browser User-Agent, plus a segment-file fallback (curl-fetch playlist, download first segment, ffprobe locally).
-- Streams rescued by the correction retest: 58 (of which 3 verified via segment_fallback)
+- Streams rescued by the correction retest: 58 (of which 4 verified via segment_fallback)
 - 翡翠台 4K finding: verified 3840x2160 hevc 50.0fps via direct - genuine 4K, included in 4k.m3u.
 
 ## Subtitle tiebreak （字幕优先）
 - Rule (Stanley, 2026-10-20): "有字幕的优先做 primary, 如果画质一样的话" - within a channel, sources sort by (resolution tier, has_subtitles, total score): at equal picture quality the subtitled stream becomes the primary. Config: subtitle_tiebreak=on.
 - Detection: has_subtitles per stream from the final master playlist (EXT-X-MEDIA TYPE=SUBTITLES / CLOSED-CAPTIONS, or CLOSED-CAPTIONS attribute != NONE on EXT-X-STREAM-INF; redirects followed) and from ffprobe subtitle streams; stored in the probe cache. Burned-in subtitles cannot be detected this way. Tri-state: yes / no / unknown (media-playlist URLs and failed manifest fetches stay unknown).
-- Working streams classified: 19 with subtitles, 26 without, 276 unknown (of 321 working).
+- Working streams classified: 19 with subtitles, 27 without, 275 unknown (of 321 working).
 - Channels whose PRIMARY changed because of the subtitle tiebreak (same tier, new primary has subtitles, old did not): 1
   - 西游记: http://173.208.234.146/live/vlxyj.m3u8 -> http://live.ottiptv.cc/huya/20985836 (both FHD tier; new primary has subtitles)
 - Channels whose primary changed due to the resolution-tier-first key (not the subtitle tiebreak): 4 (湖南卫视, 广东体育, 翡翠台, 无线星河)
