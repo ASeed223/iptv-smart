@@ -1,21 +1,21 @@
 # IPTV Smart Playlist - Round 3 Report
 
-- Last update: 2026-12-31 16:32:47 PST (America/Los_Angeles)
+- Last update: 2026-12-31 20:21:36 PST (America/Los_Angeles)
 - Verification scope: **Cloud Verified only - NOT California Verified.** Streams were tested from this cloud environment; playback in California is not guaranteed.
 - Sources: Guovin iptv-api result.m3u (primary) + iptv-org cn/hk/tw (second source) + public aggregator music hunt (see Round 2 section) + Round 3: iptv-org US & documentary, Free-TV, Radio Browser (see Round 3 section)
 
 ## Totals
-- Candidate streams: 1022
-- Working streams: 352
+- Candidate streams: 1023
+- Working streams: 353
 - Failed streams: 670
-- Unique logical channels after dedup: 415
+- Unique logical channels after dedup: 416
 - Duplicate entries folded: 607
-- Working streams >=1920x1080 (all, incl. backups): 187
+- Working streams >=1920x1080 (all, incl. backups): 188
 - Working streams >=3840 wide / 4K (all, incl. backups): 3
 
 ## Output files (validated M3U entry counts)
 - smart.m3u: 337 entries (top 3 working per channel)
-- 1080p.m3u: 187 entries
+- 1080p.m3u: 188 entries
 - 4k.m3u: 3 entries
 - backup.m3u: 32 entries
 
@@ -30,9 +30,9 @@
 - 影视频道: 11
 - 纪录频道: 8
 - 少儿频道: 1
-- 音乐频道: 5
+- 音乐频道: 6
 - 电台: 39
-- 美国频道: 25
+- 美国频道: 24
 - 其他: 0
 - 其他 count in smart.m3u: 0
 
@@ -49,14 +49,15 @@
 
 ## Round 2 upgrades
 ### Music channels （音乐频道）
-- Category rule changed: 风云音乐 and CCTV-15 now classify into 音乐频道 (previously swallowed by 央视）. 音乐频道 entries in smart.m3u: 5
+- Category rule changed: 风云音乐 and CCTV-15 now classify into 音乐频道 (previously swallowed by 央视）. 音乐频道 entries in smart.m3u: 6
 - CCTV-15 verdict: 4/10 sources working after full-ladder retest (best 1920x1080 h264 via direct)
 - Music hunt source fanmingming: 82 entries scanned, 1 music candidates, 0 new candidate streams added to the pool
-- Music hunt source vbskycn: 304 entries scanned, 1 music candidates, 1 new candidate streams added to the pool
+- Music hunt source vbskycn: 296 entries scanned, 2 music candidates, 2 new candidate streams added to the pool
 - Music hunt source zbefine: 1286 entries scanned, 1 music candidates, 1 new candidate streams added to the pool
 - Music hunt source yang-goodiptv: PENDING - fetch failed (HTTPError: HTTP Error 404: Not Found); its candidates were NOT included.
 - Hunt-verified music channel: CGTN纪录 (1280x720 h264, 1 working source(s))
 - Hunt-verified music channel: 之江纪录 (1920x1080 h264, 2 working source(s))
+- Hunt-verified music channel: 音乐欣赏 (1280x720 h264, 1 working source(s))
 
 ### Second source: iptv-org
 - iptv-org (cn/hk/tw) fetched: 230 streams; 36 skipped as exact-URL duplicates of the Guovin pool; 116 skipped unmapped/ambiguous; 81 candidate streams tested with the full ladder
@@ -98,6 +99,7 @@
   - 美国中文电台（旧金山） [电台] best 0x0 (source: radio-browser)
   - 美国中文电台（西雅图） [电台] best 0x0 (source: radio-browser)
   - 音乐之声 [电台] best 0x0 (source: radio-browser)
+  - 音乐欣赏 [音乐频道] best 1280x720 (source: hunt:vbskycn)
   - 香港电台普通话台 [电台] best 0x0 (source: official+radio-browser)
   - 香港电台第一台 [电台] best 0x0 (source: official+radio-browser)
   - 香港电台第二台 [电台] best 0x0 (source: official+radio-browser)
@@ -108,7 +110,7 @@
 
 ## Round 3 expansion
 ### US channels （美国频道）
-- iptv-org US fetched 1548 entries -> 35 curated candidate streams; Free-TV USA group 29 entries -> 9 curated candidates; US-Chinese hunt in Chinese aggregators -> 0 candidates
+- iptv-org US fetched 1551 entries -> 35 curated candidate streams; Free-TV USA group 29 entries -> 9 curated candidates; US-Chinese hunt in Chinese aggregators -> 0 candidates
 - Extra-source US candidates tested with the full ladder: 44 (+0 hunt) -> verified working: 9
   - 美国之音: 0/1 working - all candidates failed the ladder (dead or geo-blocked from the cloud)
   - ABC News Live: 0/11 working - all candidates failed the ladder (dead or geo-blocked from the cloud)
@@ -146,7 +148,7 @@
   - Fox Weather: 1 unverified URL(s) included （未验）
   - FOX Live Now: 1 unverified URL(s) included （未验）
   - Scripps News: 1 unverified URL(s) included （未验）
-  - Court TV: 2 unverified URL(s) included （未验）
+  - Court TV: 1 unverified URL(s) included （未验）
   - PBS: 1 unverified URL(s) included （未验）
   - PBS Kids: 1 unverified URL(s) included （未验）
   - Newsmax 2: 1 unverified URL(s) included （未验）
@@ -154,13 +156,13 @@
   - beIN Sports Xtra: 1 unverified URL(s) included （未验）
   - Stadium: 1 unverified URL(s) included （未验）
   - Pac-12 Insider: 1 unverified URL(s) included （未验）
-- Total unverified US entries added to smart.m3u: 16
+- Total unverified US entries added to smart.m3u: 15
 - Pending deep test (new hosts, zero-disturbance): 1 stream(s) listed with ·待深测 tag across 1 host(s): 114.239.70.69:5180
   (Hosts accumulate in output/pending_domains.txt for batch approval; deep test runs once approved via config pending_approved_hosts.)
-- US hard-dead candidates excluded this round: 5 URL(s); 9 additional wall-passing URL(s) left out by the 2-per-channel cap
+- US hard-dead candidates excluded this round: 7 URL(s); 8 additional wall-passing URL(s) left out by the 2-per-channel cap
 
 ### Documentary channels （纪录频道 - new group)
-- Category rule: CCTV-9 and CCTV世界地理 moved out of 央视； all 纪实/纪录/地理 channels classify here. iptv-org documentary category fetched 236 entries -> 3 China-related candidates; aggregator doc hunt -> 8 candidates
+- Category rule: CCTV-9 and CCTV世界地理 moved out of 央视； all 纪实/纪录/地理 channels classify here. iptv-org documentary category fetched 237 entries -> 3 China-related candidates; aggregator doc hunt -> 8 candidates
   - CCTV-9: 4/5 working (best 1920x1080 h264 via direct)
   - CCTV-9纪录: 0/1 working - failed the full ladder (http://[2409:8087:8:21::18]:6610 End of file)
   - CCTV世界地理: 1/1 working (best 1920x1080 h264 via direct)
@@ -212,7 +214,7 @@
 ## Subtitle tiebreak （字幕优先）
 - Rule (Stanley, 2026-10-20): "有字幕的优先做 primary, 如果画质一样的话" - within a channel, sources sort by (resolution tier, has_subtitles, total score): at equal picture quality the subtitled stream becomes the primary. Config: subtitle_tiebreak=on.
 - Detection: has_subtitles per stream from the final master playlist (EXT-X-MEDIA TYPE=SUBTITLES / CLOSED-CAPTIONS, or CLOSED-CAPTIONS attribute != NONE on EXT-X-STREAM-INF; redirects followed) and from ffprobe subtitle streams; stored in the probe cache. Burned-in subtitles cannot be detected this way. Tri-state: yes / no / unknown (media-playlist URLs and failed manifest fetches stay unknown).
-- Working streams classified: 12 with subtitles, 35 without, 305 unknown (of 352 working).
+- Working streams classified: 12 with subtitles, 34 without, 307 unknown (of 353 working).
 - Channels whose PRIMARY changed because of the subtitle tiebreak (same tier, new primary has subtitles, old did not): 0
 - Channels whose primary changed due to the resolution-tier-first key (not the subtitle tiebreak): 2 (广东体育, 翡翠台)
 - Channels whose top-3 membership changed under the new key: 3 (广东珠江, 广东体育, 翡翠台)
@@ -251,7 +253,7 @@
 ## Method
 - ffprobe probe (-extension_picky 0 + browser User-Agent), 8s timeout, concurrency 10, 1 retry; TLS/IO/Invalid-data failures fall back to segment-file probing (verification_method column in diagnostics.csv).
 - Engine v2: canary pre-flight, Stage-A triage for ordering only (never eliminates), host circuit-breaker + channel early-stop mark streams skipped/not_tested (previous verified state kept, never counted as failures; priority/must-have channels exempt), death verdict requires the full rescue ladder, IPv6-only failures are environment_unverifiable. Host profiles persist in hosts.json.
-- Streams not tested this round (breaker/early-stop): 60
+- Streams not tested this round (breaker/early-stop): 62
 - Priority channels additionally decoded with ffmpeg for ~15s for stability.
 - Extra sources (iptv-org + music hunt) are fetched every run, URL-deduped against the Guovin pool, name-mapped to logical channels (explicit alias table; local-channel translations only accepted when the exact Chinese channel already exists in the pool), and probed with the same full ladder; diagnostics carry a source_origin column (guovin / iptv-org / hunt:<name>).
 - Round 3 sources follow the same discipline: US channels are a curated allowlist matched against iptv-org US + Free-TV (no wholesale import of local affiliates); documentary takes only China-related entries from iptv-org's documentary category plus a 纪实/纪录 aggregator hunt; radio candidates come from a curated station list refreshed via the Radio Browser API plus official URLs, are probed with the audio ladder (audio stream required, video not required; pointer .m3u/.pls playlists resolved first), and get an 8s audio-decode stability check. source_origin values: iptv-org-us / free-tv / radio-browser / official / iptv-org / hunt:<name>.
